@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赵旭栋 | 本科生科研与实习展示主页</title>
+  <meta
+    name="description"
+    content="赵旭栋，山西大学机械电子工程本科生，关注人工智能、工业视觉、物联网、数字孪生与机电控制方向。"
+  />
+  <style>
+    /*
+      个人主页单文件模板
+      修改建议：
+      1. 基本信息、项目经历、技能等主要内容在页面底部的 JavaScript 数据区修改；
+      2. 颜色和整体风格主要在 :root 变量中调整；
+      3. 每个 section 是独立模块，后续可以复制扩展。
+    */
+
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #edf3f1;
+      --text: #17211f;
+      --muted: #5d6b67;
+      --line: #d9e3df;
+      --primary: #176f6b;
+      --primary-dark: #0e4f4d;
+      --accent: #b86b22;
+      --accent-soft: #fff2e5;
+      --green-soft: #e4f4ed;
+      --blue-soft: #e8f0fb;
+      --red-soft: #faeaea;
+      --shadow: 0 16px 40px rgba(26, 46, 43, 0.09);
+      --radius: 8px;
+      --max-width: 1160px;
+      --header-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      border-bottom: 1px solid rgba(217, 227, 223, 0.88);
+      background: rgba(246, 248, 247, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(100% - 40px, var(--max-width));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #243d60);
+      font-weight: 750;
+      letter-spacing: 0;
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+
+    .brand-role {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.2;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--primary-dark);
+      background: var(--surface-soft);
+    }
+
+    .menu-button {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .menu-button span,
+    .menu-button::before,
+    .menu-button::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 88px 0;
+      scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    .section:nth-of-type(even) {
+      background: #fff;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(260px, 1.2fr);
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 18px;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--header-height));
+      padding: 72px 0 54px;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(180deg, rgba(246, 248, 247, 0.65), rgba(246, 248, 247, 1)),
+        radial-gradient(circle at 70% 20%, rgba(23, 111, 107, 0.12), transparent 32%),
+        #f6f8f7;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero-summary {
+      max-width: 720px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 34px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-meta li,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 720;
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 10px 24px rgba(23, 111, 107, 0.22);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-visual {
+      min-height: 430px;
+      position: relative;
+      display: grid;
+      align-items: center;
+    }
+
+    .visual-panel {
+      position: relative;
+      min-height: 390px;
+      border: 1px solid rgba(217, 227, 223, 0.9);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(232, 240, 251, 0.78)),
+        repeating-linear-gradient(0deg, rgba(23, 111, 107, 0.08) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, rgba(23, 111, 107, 0.08) 0 1px, transparent 1px 34px);
+      box-shadow: var(--shadow);
+    }
+
+    #signalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .visual-overlay {
+      position: absolute;
+      inset: auto 22px 22px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 14px;
+      border: 1px solid rgba(217, 227, 223, 0.8);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .profile-block {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(26, 46, 43, 0.05);
+    }
+
+    .profile-list,
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .profile-list li {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .profile-list span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .profile-list strong {
+      font-weight: 700;
+    }
+
+    .interest-grid,
+    .direction-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-tile {
+      min-height: 188px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .info-tile .tile-index {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      background: var(--green-soft);
+      font-weight: 780;
+    }
+
+    .info-tile p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(26, 46, 43, 0.05);
+    }
+
+    .project-card header {
+      margin-bottom: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .work-list {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .work-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #33413e;
+      font-size: 14px;
+    }
+
+    .work-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.75em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .placeholder-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .placeholder-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 7px 9px;
+      border: 1px dashed #b8c7c2;
+      border-radius: 6px;
+      color: var(--muted);
+      background: #fbfcfc;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .skill-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .skill-summary {
+      padding: 26px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-soft);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .skill-groups {
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill-group {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .direction-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      counter-reset: direction;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 20px 20px 20px 64px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .timeline-item::before {
+      counter-increment: direction;
+      content: counter(direction);
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--primary);
+      font-size: 13px;
+      font-weight: 780;
+    }
+
+    .timeline-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(228, 244, 237, 0.88)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    @media (max-width: 980px) {
+      .section-heading,
+      .hero-layout,
+      .profile-grid,
+      .skill-layout,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-visual {
+        min-height: 340px;
+      }
+
+      .visual-panel {
+        min-height: 340px;
+      }
+
+      .interest-grid,
+      .project-grid,
+      .direction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 66px;
+      }
+
+      .nav {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .brand-role {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        left: 14px;
+        right: 14px;
+        display: none;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.is-open {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links a {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .hero {
+        padding: 46px 0 38px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .interest-grid,
+      .project-grid,
+      .direction-grid,
+      .metric-row {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .placeholder-links {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-band {
+        padding: 24px;
+      }
+
+      .footer .container {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark">赵</span>
+        <span class="brand-text">
+          <span class="brand-name">赵旭栋</span>
+          <span class="brand-role">AI + 工业场景科研与工程实践</span>
+        </span>
+      </a>
+
+      <button class="menu-button" type="button" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">简介</a>
+        <a href="#interests">研究兴趣</a>
+        <a href="#projects">项目经历</a>
+        <a href="#skills">技术栈</a>
+        <a href="#directions">研究方向</a>
+        <a href="#contact">联系</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-summary">
+          <p class="eyebrow">Undergraduate Portfolio</p>
+          <h1>面向 AI + 工业场景的科研与工程实践</h1>
+          <p class="lead">
+            我是赵旭栋，山西大学机械电子工程本科生。当前关注人工智能、工业视觉、物联网、
+            数字孪生与机电控制，希望把视觉算法、数据链路和真实设备控制结合到可验证的工业应用中。
+          </p>
+          <ul class="hero-meta" id="heroMeta"></ul>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">查看项目经历</a>
+            <a class="button secondary" href="mailto:example@email.com">发送邮件</a>
+            <a class="button secondary" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="工业视觉与数字孪生方向示意图">
+          <div class="visual-panel">
+            <canvas id="signalCanvas" aria-hidden="true"></canvas>
+            <div class="visual-overlay">
+              <div class="metric-row">
+                <div class="metric">
+                  <strong>Vision</strong>
+                  <span>工业图像特征提取与异常识别</span>
+                </div>
+                <div class="metric">
+                  <strong>IoT</strong>
+                  <span>数据采集、控制链路与平台展示</span>
+                </div>
+              </div>
+              <div class="metric">
+                <strong>Digital Twin</strong>
+                <span>真实设备动作与虚拟场景同步验证</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>个人简介</h2>
+          </div>
+          <p class="lead">
+            以机械电子工程为基础，正在向 AI 视觉算法、工业物联网系统和数字孪生展示方向延伸。
+            我更关注能落到具体工业问题中的方法：数据如何采集、模型如何验证、设备如何闭环控制。
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-block">
+            <ul class="profile-list" id="profileList"></ul>
+          </div>
+          <div class="profile-block">
+            <h3>当前定位</h3>
+            <p>
+              希望面向科研导师与实习导师展示自己在工业视觉识别、物联网数据链路、设备控制和
+              数字孪生交互方面的实践积累。后续可继续补充论文阅读、实验结果、项目截图、代码仓库和演示视频。
+            </p>
+            <p>
+              主页内容采用模块化数据渲染方式，项目、技能、研究方向都可以在底部 JavaScript 数据区快速修改。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Research Interests</p>
+            <h2>研究兴趣</h2>
+          </div>
+          <p class="lead">
+            围绕工业场景中的感知、建模、控制和展示，重点关注复杂环境下的图像理解、
+            少样本学习、设备通信和虚实同步。
+          </p>
+        </div>
+        <div class="interest-grid" id="interestGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2>项目经历</h2>
+          </div>
+          <p class="lead">
+            项目卡片保留了截图、代码、演示视频和报告 PDF 的占位入口，后续可以直接替换为真实链接。
+          </p>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Skills</p>
+            <h2>技术栈</h2>
+          </div>
+          <p class="lead">
+            技术能力覆盖视觉模型实验、工业数据处理、物联网通信、数据库、可视化界面和机电控制验证。
+          </p>
+        </div>
+
+        <div class="skill-layout">
+          <div class="skill-summary">
+            <h3>能力特点</h3>
+            <p>
+              能从“工业数据来源”出发，完成数据整理、模型实验、接口查询、平台可视化与设备控制验证。
+              后续可以进一步补充熟练程度、课程成绩、竞赛经历或科研产出。
+            </p>
+          </div>
+          <div class="skill-groups" id="skillGroups"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next Steps</p>
+            <h2>学习与研究方向</h2>
+          </div>
+          <p class="lead">
+            下一阶段计划继续加强算法实验的可复现性、工程系统的稳定性，以及数字孪生平台与真实设备的闭环验证能力。
+          </p>
+        </div>
+        <div class="timeline" id="directionList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-band">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>联系方式</h2>
+            <p class="lead">
+              欢迎科研交流、实习机会沟通或项目合作。以下链接为占位内容，可替换为真实邮箱、GitHub、简历 PDF 和项目视频。
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:example@email.com">example@email.com</a>
+            <a class="button secondary" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+            <a class="button secondary" href="./resume.pdf" target="_blank" rel="noopener">简历 PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© <span id="year"></span> 赵旭栋. 本科生科研与实习展示主页。</span>
+      <span>AI · 工业视觉 · 物联网 · 数字孪生</span>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      内容数据区
+      后续修改网页内容时，优先改这里：
+      - profileItems：个人基本信息
+      - interests：研究兴趣
+      - projects：项目经历
+      - skillGroups：技术栈
+      - directions：下一步学习与研究方向
+    */
+
+    const profileItems = [
+      ["姓名", "赵旭栋"],
+      ["身份", "山西大学机械电子工程本科生"],
+      ["方向", "人工智能、工业视觉、物联网、数字孪生与机电控制"],
+      ["目标", "面向 AI + 工业场景的科研与工程实践"],
+      ["状态", "可补充：年级、绩点、英语水平、奖项、论文阅读记录等"]
+    ];
+
+    const heroMeta = [
+      "机械电子工程",
+      "工业视觉",
+      "自监督学习",
+      "MQTT / Node-RED",
+      "UE5 数字孪生"
+    ];
+
+    const interests = [
+      {
+        title: "工业视觉异常识别",
+        desc: "关注喷溅、反干、甩渣、遮挡、火星干扰等复杂工业图像状态的识别与判别规则总结。"
+      },
+      {
+        title: "自监督与小样本学习",
+        desc: "关注 SimCLR、DINO、DINOv2 等表征学习方法在无标签、少标签工业图像中的迁移应用。"
+      },
+      {
+        title: "工业物联网与设备控制",
+        desc: "关注 MQTT、Node-RED、数据库、后端接口与真实设备控制之间的稳定数据链路。"
+      },
+      {
+        title: "数字孪生与虚实同步",
+        desc: "关注 Web / UE5 可视化、设备状态展示、控制参数下发与虚拟场景运动同步。"
+      }
+    ];
+
+    const projects = [
+      {
+        name: "转炉炼钢炉口火焰异常状态识别项目",
+        tags: ["工业视觉", "异常检测", "自监督学习", "图像分类"],
+        intro:
+          "围绕转炉炼钢过程中炉口火焰图像的异常状态识别问题，开展数据整理、图像抽帧、异常类别分析、模型特征提取与无监督聚类实验。项目关注喷溅、反干、甩渣、正常等复杂工业状态的视觉区分，重点探索在标注数据较少、图像噪声强、场景遮挡严重的情况下，如何利用主流视觉模型完成异常状态识别。",
+        work: [
+          "对长时间工业视频进行抽帧处理，构建炉口图像数据集",
+          "分析喷溅、反干、甩渣、正常等状态的视觉特征",
+          "使用 ResNet50 提取图像特征，并结合 PCA、KMeans 进行无监督聚类实验",
+          "学习并尝试 SimCLR、DINO、DINOv2 等视觉模型思路",
+          "探索少量标注样本下的异常识别方法，包括特征提取、小样本微调、监督对比学习等方案",
+          "总结固定遮挡、动态火星、局部喷发、连续帧变化等工业图像判别规则"
+        ]
+      },
+      {
+        name: "物联网数据采集、设备控制与数字孪生平台",
+        tags: ["物联网", "MQTT", "Node-RED", "MySQL", "UE5", "数字孪生", "机电控制"],
+        intro:
+          "围绕传感器数据采集、设备远程控制和数字孪生展示需求，搭建物联网综合实验平台。系统完成从传感器数据上报、Node-RED 数据处理、MySQL 数据存储、后端接口查询，到 Web / UE5 可视化展示和步进电机控制的完整链路。",
+        work: [
+          "搭建 MQTT 数据通信链路，实现传感器数据上报与控制指令下发",
+          "使用 Node-RED 对温湿度、光照、电表、开关状态等数据进行解析、过滤和转发",
+          "设计 MySQL 数据表，用于存储光照、电表、开关状态等历史数据",
+          "开发数据查询接口，实现按小时统计、历史数据查询、分页展示等功能",
+          "构建 Web / UE5 可视化界面，实现数据卡片、实时曲线、设备状态展示",
+          "设计温湿度阈值报警、重复报警防抖、光照联动控制等逻辑",
+          "在 UE5 中搭建步进电机三维展示场景和控制界面",
+          "通过 HTTP 请求将 UE5 控制参数发送至 Node-RED",
+          "使用 MQTT 向 USR-M100 网关下发 speed、pulse、zz、fz 等控制变量",
+          "根据步进电机脉冲数与转角关系，实现正转、反转、速度和角度控制",
+          "将虚拟场景中的电机运动与真实控制链路进行对应，探索数字孪生交互展示方式"
+        ]
+      },
+      {
+        name: "计算机视觉与自监督学习方法实践",
+        tags: ["深度学习", "表征学习", "对比学习", "特征可视化"],
+        intro:
+          "围绕工业图像识别项目，系统学习卷积神经网络、特征提取、自监督学习和对比学习方法。重点关注 ResNet、SimCLR、DINO、DINOv2、UMAP、t-SNE 等方法在小样本、无标签和复杂工业图像场景中的应用。",
+        work: [
+          "使用 ResNet50 提取图像特征",
+          "理解 PCA 降维、KMeans 聚类、Silhouette、DB 指数等评价方法",
+          "学习 SimCLR 中的数据增强、正负样本构造",
+          "了解 DINO / DINOv2 / DINOv3 的自监督视觉表征方法",
+          "使用 UMAP、t-SNE 对高维特征进行可视化分析",
+          "结合工业图像任务分析模型特征是否具有类别可分性"
+        ]
+      }
+    ];
+
+    const skillGroups = [
+      {
+        title: "视觉与机器学习",
+        items: ["Python", "PyTorch", "ResNet50", "PCA", "KMeans", "SimCLR", "DINO / DINOv2", "UMAP", "t-SNE"]
+      },
+      {
+        title: "工业物联网",
+        items: ["MQTT", "Node-RED", "HTTP", "MySQL", "数据解析", "历史查询", "报警逻辑", "联动控制"]
+      },
+      {
+        title: "数字孪生与控制",
+        items: ["UE5", "Web 可视化", "步进电机", "USR-M100", "脉冲控制", "速度控制", "虚实同步"]
+      },
+      {
+        title: "前端与展示",
+        items: ["HTML", "CSS", "JavaScript", "响应式页面", "数据卡片", "实时曲线", "项目报告整理"]
+      }
+    ];
+
+    const directions = [
+      {
+        title: "完善工业视觉实验流程",
+        desc: "继续整理炉口图像数据集，补充标注样本，建立更清晰的训练、验证、可视化和错误分析流程。"
+      },
+      {
+        title: "深入自监督视觉表征学习",
+        desc: "围绕 SimCLR、DINO、DINOv2、DINOv3 等方法，比较不同特征在工业异常状态中的可分性。"
+      },
+      {
+        title: "强化物联网平台工程能力",
+        desc: "补充接口文档、数据库设计说明、异常报警策略和设备控制稳定性测试记录。"
+      },
+      {
+        title: "推进数字孪生闭环展示",
+        desc: "让真实设备控制、数据变化和 UE5 / Web 可视化之间形成更自然的同步展示链路。"
+      }
+    ];
+
+    const placeholders = [
+      { label: "项目截图", href: "#" },
+      { label: "代码链接", href: "https://github.com/yourname" },
+      { label: "演示视频", href: "#" },
+      { label: "报告 PDF", href: "./project-report.pdf" }
+    ];
+
+    // 工具函数：创建元素并设置文本，减少重复 DOM 代码。
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    }
+
+    function renderHeroMeta() {
+      const list = document.querySelector("#heroMeta");
+      heroMeta.forEach((item) => list.appendChild(createElement("li", "", item)));
+    }
+
+    function renderProfile() {
+      const list = document.querySelector("#profileList");
+      profileItems.forEach(([label, value]) => {
+        const item = document.createElement("li");
+        item.append(createElement("span", "", label), createElement("strong", "", value));
+        list.appendChild(item);
+      });
+    }
+
+    function renderInterests() {
+      const grid = document.querySelector("#interestGrid");
+      interests.forEach((interest, index) => {
+        const tile = createElement("article", "info-tile");
+        tile.append(
+          createElement("span", "tile-index", String(index + 1).padStart(2, "0")),
+          createElement("h3", "", interest.title),
+          createElement("p", "", interest.desc)
+        );
+        grid.appendChild(tile);
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.querySelector("#projectGrid");
+      projects.forEach((project) => {
+        const card = createElement("article", "project-card");
+        const header = document.createElement("header");
+        const tags = createElement("div", "project-tags");
+        project.tags.forEach((tagText) => tags.appendChild(createElement("span", "tag", tagText)));
+
+        header.append(createElement("h3", "", project.name), tags, createElement("p", "", project.intro));
+
+        const workTitle = createElement("h3", "", "主要工作");
+        const workList = createElement("ul", "work-list");
+        project.work.forEach((work) => workList.appendChild(createElement("li", "", work)));
+
+        const links = createElement("div", "placeholder-links");
+        placeholders.forEach((link) => {
+          const item = createElement("a", "", link.label);
+          item.href = link.href;
+          item.target = link.href === "#" ? "_self" : "_blank";
+          item.rel = "noopener";
+          links.appendChild(item);
+        });
+
+        card.append(header, workTitle, workList, links);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSkills() {
+      const wrap = document.querySelector("#skillGroups");
+      skillGroups.forEach((group) => {
+        const block = createElement("article", "skill-group");
+        const tags = createElement("div", "skill-tags");
+        group.items.forEach((item) => tags.appendChild(createElement("span", "tag", item)));
+        block.append(createElement("h3", "", group.title), tags);
+        wrap.appendChild(block);
+      });
+    }
+
+    function renderDirections() {
+      const list = document.querySelector("#directionList");
+      directions.forEach((direction) => {
+        const item = createElement("article", "timeline-item");
+        item.append(createElement("h3", "", direction.title), createElement("p", "", direction.desc));
+        list.appendChild(item);
+      });
+    }
+
+    function setupNavigation() {
+      const menuButton = document.querySelector(".menu-button");
+      const navLinks = document.querySelector("#navLinks");
+      const links = Array.from(navLinks.querySelectorAll("a"));
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    /*
+      Hero 视觉：用 Canvas 绘制低调的数据节点和曲线。
+      这不是关键功能，主要用于增强 AI / 工业视觉 / 数字孪生方向的第一屏识别度。
+    */
+    function setupSignalCanvas() {
+      const canvas = document.querySelector("#signalCanvas");
+      const context = canvas.getContext("2d");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * ratio);
+        canvas.height = Math.floor(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        const t = prefersReducedMotion ? 0 : frame * 0.012;
+        const nodes = [
+          [0.18, 0.28, "data"],
+          [0.44, 0.18, "model"],
+          [0.72, 0.32, "vision"],
+          [0.32, 0.56, "iot"],
+          [0.62, 0.66, "twin"],
+          [0.82, 0.55, "ctrl"]
+        ];
+
+        context.lineWidth = 1.4;
+        context.strokeStyle = "rgba(23, 111, 107, 0.22)";
+        for (let i = 0; i < nodes.length; i += 1) {
+          const [x1, y1] = nodes[i];
+          const [x2, y2] = nodes[(i + 1) % nodes.length];
+          context.beginPath();
+          context.moveTo(x1 * width, y1 * height);
+          context.lineTo(x2 * width, y2 * height);
+          context.stroke();
+        }
+
+        nodes.forEach(([x, y, label], index) => {
+          const px = x * width;
+          const py = y * height;
+          const pulse = Math.sin(t + index) * 2;
+
+          context.beginPath();
+          context.arc(px, py, 16 + pulse, 0, Math.PI * 2);
+          context.fillStyle = index % 2 === 0 ? "rgba(23, 111, 107, 0.14)" : "rgba(184, 107, 34, 0.15)";
+          context.fill();
+
+          context.beginPath();
+          context.arc(px, py, 6, 0, Math.PI * 2);
+          context.fillStyle = index % 2 === 0 ? "#176f6b" : "#b86b22";
+          context.fill();
+
+          context.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          context.fillStyle = "#455552";
+          context.fillText(label, px + 18, py + 4);
+        });
+
+        context.beginPath();
+        context.lineWidth = 2;
+        context.strokeStyle = "rgba(36, 61, 96, 0.42)";
+        for (let x = 0; x <= width; x += 8) {
+          const y = height * 0.42 + Math.sin(x * 0.028 + t) * 18 + Math.sin(x * 0.011 - t) * 10;
+          if (x === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        context.stroke();
+
+        frame += 1;
+        if (!prefersReducedMotion) requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", () => {
+        resize();
+        if (prefersReducedMotion) draw();
+      });
+    }
+
+    renderHeroMeta();
+    renderProfile();
+    renderInterests();
+    renderProjects();
+    renderSkills();
+    renderDirections();
+    setupNavigation();
+    setupSignalCanvas();
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
